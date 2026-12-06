@@ -1,0 +1,29 @@
+# Hand-written, never recorded. Shape from https://docs.zeptopayments.com/reference/addareceivablecontact
+# All values are synthetic.
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.sandbox.zeptopayments.com/contacts/receivable
+    body:
+      encoding: UTF-8
+      string: '{"name":"Test Payer","email":"payer@example.test"}'
+    headers:
+      Authorization:
+      - Bearer <ZEPTO_TOKEN>
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 201
+      message: Created
+    headers:
+      Content-Type:
+      - application/json; charset=utf-8
+    body:
+      encoding: UTF-8
+      string: '{"data":{"id":"00000000-0000-4000-8000-000000000006","name":"Test Payer","email":"payer@example.test","type":"receivable","metadata":{},"bank_account":{"id":"00000000-0000-4000-8000-000000000007","account_number":"12345678","branch_code":"123456","bank_name":"Test
+        Float Account","state":"active","iav_provider":null,"iav_status":null,"blocks":{"debits_blocked":false,"credits_blocked":false}},"anyone_account":{"id":"00000000-0000-4000-8000-000000000008"},"payid_details":{"alias_value":"payer@payid.example.test","alias_type":"email","alias_name":"Test
+        Payer","state":"pending"}}}'
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+recorded_with: VCR 6.2.0

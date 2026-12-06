@@ -5,8 +5,11 @@ require "zepto_client"
 require "webmock/rspec"
 
 # Any request that isn't stubbed raises WebMock::NetConnectNotAllowedError instead of
-# being sent. Localhost is blocked too.
+# being sent. Localhost is blocked too. Once VCR is loaded it takes over this decision
+# (see spec/support/vcr.rb); this still applies whenever VCR is turned off.
 WebMock.disable_net_connect!
+
+Dir[File.join(__dir__, "support", "**", "*.rb")].sort.each { |file| require file }
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure

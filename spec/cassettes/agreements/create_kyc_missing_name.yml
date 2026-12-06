@@ -1,0 +1,27 @@
+# Hand-written, never recorded. Shape from https://docs.zeptopayments.com/reference/addkycagreement
+# All values are synthetic.
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.sandbox.zeptopayments.com/agreements/kyc
+    body:
+      encoding: UTF-8
+      string: '{"authoriser":{"email":"borrower@example.test","bank_account":{"branch_code":"123456","account_number":"12345678"}},"terms":{"per_payout":{"min_amount":null,"max_amount":null},"per_frequency":{"days":null,"max_amount":null}},"metadata":{"loan_id":1}}'
+    headers:
+      Authorization:
+      - Bearer <ZEPTO_TOKEN>
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 400
+      message: Bad Request
+    headers:
+      Content-Type:
+      - application/json; charset=utf-8
+    body:
+      encoding: UTF-8
+      string: '{"errors":"Missing ''authoriser.name'' value"}'
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+recorded_with: VCR 6.2.0
