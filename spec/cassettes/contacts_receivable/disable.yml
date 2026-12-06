@@ -1,0 +1,23 @@
+# Hand-written, never recorded. Shape from https://docs.zeptopayments.com/reference/disableareceivablecontact
+# All values are synthetic.
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.sandbox.zeptopayments.com/contacts/00000000-0000-4000-8000-000000000006/receivable/disable
+    body:
+      encoding: UTF-8
+      string: ''
+    headers:
+      Authorization:
+      - Bearer <ZEPTO_TOKEN>
+  response:
+    status:
+      code: 204
+      message: No Content
+    headers: {}
+    body:
+      encoding: UTF-8
+      string: ''
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+recorded_with: VCR 6.2.0

@@ -1,0 +1,27 @@
+# Hand-written, never recorded. Shape from https://docs.zeptopayments.com/reference/makeapaymentrequest
+# All values are synthetic.
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.sandbox.zeptopayments.com/payment_requests
+    body:
+      encoding: UTF-8
+      string: '{"authoriser_contact_id":"00000000-0000-4000-8000-000000000003","description":"Repayment","matures_at":"2026-01-01T00:00:00Z","amount":12345}'
+    headers:
+      Authorization:
+      - Bearer <ZEPTO_TOKEN>
+      Content-Type:
+      - application/json
+  response:
+    status:
+      code: 422
+      message: Unprocessable Entity
+    headers:
+      Content-Type:
+      - application/json; charset=utf-8
+    body:
+      encoding: UTF-8
+      string: '{"errors":"Authoriser contact has no valid agreement"}'
+  recorded_at: Thu, 01 Jan 2026 00:00:00 GMT
+recorded_with: VCR 6.2.0
