@@ -26,6 +26,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "rails", "~> 7.1.4"
   spec.add_development_dependency "sqlite3", "~> 2.0.4"
   spec.add_development_dependency "pry"
+  spec.add_development_dependency "webmock", "~> 3.0"
   # spec.add_development_dependency 'shoulda-matchers'
 
   spec.add_dependency "httparty"
