@@ -83,28 +83,40 @@ RSpec.describe ZeptoClient::Api do
       expect(zepto_api.list_contacts[:errors]).to be_present
     end
 
-    it "returns an error for an empty 401" do
+    # Zepto answered these, so "Failed to connect" is the wrong report: callers treat it
+    # as "not sent". The examples check for an error that isn't that message.
+    it "reports an empty 401 as an error, not a failure to connect",
+      pending: "the gem calls deep_symbolize_keys on the empty body; its bare rescue reports a failure to connect" do
       stub_response(status: 401, body: "")
 
-      expect(zepto_api.list_contacts[:errors]).to be_present
+      expect(zepto_api.list_contacts[:errors]).to be_present.and(not_eq_connection_failure)
     end
 
-    it "returns an error for an HTML error page" do
+    it "reports an HTML error page as an error, not a failure to connect",
+      pending: "the gem calls deep_symbolize_keys on the HTML string; its bare rescue reports a failure to connect" do
       stub_response(status: 502, body: "<html>Bad Gateway</html>", headers: { "Content-Type" => "text/html" })
 
-      expect(zepto_api.list_contacts[:errors]).to be_present
+      expect(zepto_api.list_contacts[:errors]).to be_present.and(not_eq_connection_failure)
     end
 
-    it "returns an error when the connection can't be opened" do
+    # The request was never sent, so "Failed to connect" is right.
+    it "reports a failure to connect when the connection can't be opened" do
       stub_request(:get, url).to_raise(Net::OpenTimeout)
 
-      expect(zepto_api.list_contacts[:errors]).to be_present
+      expect(zepto_api.list_contacts[:errors]).to start_with("Failed to connect to Zepto")
     end
 
-    it "returns an error when Zepto doesn't answer in time" do
+    # The request went out and Zepto may have acted on it. Reporting "Failed to connect"
+    # is what lets a payment request be sent again and the borrower debited twice.
+    it "doesn't report a read timeout as a failure to connect",
+      pending: "the gem's bare rescue reports a read timeout as a failure to connect" do
       stub_request(:get, url).to_raise(Net::ReadTimeout)
 
-      expect(zepto_api.list_contacts[:errors]).to be_present
+      expect(zepto_api.list_contacts[:errors]).to be_present.and(not_eq_connection_failure)
+    end
+
+    def not_eq_connection_failure
+      satisfy("not be \"Failed to connect to Zepto\"") { |errors| errors != "Failed to connect to Zepto" }
     end
   end
 end

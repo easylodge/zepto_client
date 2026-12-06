@@ -17,7 +17,8 @@ RSpec.describe Endpoints::Agreements do
     end
 
     it "filters by status", vcr: { cassette_name: "agreements/list_outgoing_accepted" },
-      pending: "list_agreements accepts a query but never sends it" do
+      pending: "list_agreements accepts a query but never sends it; the guard blocks the unfiltered GET " \
+               "because the cassette only has ?status=accepted" do
       response = api.list_agreements(status: "accepted")
 
       expect(response[:data].map { |agreement| agreement[:ref] }).to eq(["A.1"])

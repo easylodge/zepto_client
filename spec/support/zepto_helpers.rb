@@ -11,12 +11,15 @@ module ZeptoHelpers
     ZeptoClient::Api.new(token: token, live: false)
   end
 
-  # The one request the example sent, as WebMock saw it.
+  # The one request the example sent, as WebMock saw it. The registry keys are
+  # distinct requests and the values are how often each was made, so a request sent
+  # twice is one key with a count of 2: count the values, or a double send passes.
   def sent_request
-    requests = WebMock::RequestRegistry.instance.requested_signatures.hash.keys
-    raise "expected exactly one request, got #{requests.size}" unless requests.size == 1
+    counts = WebMock::RequestRegistry.instance.requested_signatures.hash
+    total = counts.values.sum
+    raise "expected exactly one request, got #{total}" unless total == 1
 
-    requests.first
+    counts.keys.first
   end
 
   # The request body as a hash, whether it went as JSON or as a form.

@@ -24,7 +24,8 @@ RSpec.describe Endpoints::Contacts do
 
   describe "#delete_contact", vcr: { cassette_name: "contacts/remove" } do
     it "removes the contact",
-      pending: "delete_contact sends GET, so it reads the contact instead of removing it" do
+      pending: "delete_contact sends GET, which the guard blocks because the cassette only has the DELETE; " \
+               "once it sends DELETE, the gem still can't parse Zepto's empty 204 response" do
       response = api.delete_contact(contact_id)
 
       expect(response[:errors]).to be_nil

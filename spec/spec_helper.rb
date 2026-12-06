@@ -17,8 +17,9 @@ RSpec.configure do |config|
 
   # Disable RSpec exposing methods globally on `Module` and `main`
   config.disable_monkey_patching!
-  config.run_all_when_everything_filtered = true
-  config.filter_run :focus
+  # `fit` / `focus: true` narrows a local run. Never on CI: a stray one committed
+  # would run a single example and report the suite green.
+  config.filter_run_when_matching :focus unless ENV["CI"]
   config.order = :random
   config.expect_with :rspec do |c|
     c.syntax = :expect
