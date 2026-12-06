@@ -119,4 +119,39 @@ RSpec.describe ZeptoClient::Api do
       satisfy("not be \"Failed to connect to Zepto\"") { |errors| errors != "Failed to connect to Zepto" }
     end
   end
+
+  # The same failures on the write paths the app uses. Each verb has its own rescue.
+  describe "failures on a payment request (POST)" do
+    let(:payment_requests_url) { "#{ZeptoHelpers::SANDBOX_URL}payment_requests" }
+    let(:body) { { authoriser_contact_id: "00000000-0000-4000-8000-000000000003", amount: 12_345 } }
+
+    it "reports a failure to connect when the connection can't be opened" do
+      stub_request(:post, payment_requests_url).to_raise(Net::OpenTimeout)
+
+      expect(zepto_api.create_payment_request(body)[:errors]).to start_with("Failed to connect to Zepto")
+    end
+
+    # The case behind the double debit: Zepto may have created the payment request, the
+    # app reads "Failed to connect", deletes its record and sends it again.
+    it "doesn't report a read timeout as a failure to connect",
+      pending: "the gem's bare rescue reports a read timeout as a failure to connect" do
+      stub_request(:post, payment_requests_url).to_raise(Net::ReadTimeout)
+
+      expect(zepto_api.create_payment_request(body)[:errors]).to be_present.and(
+        satisfy { |errors| errors != "Failed to connect to Zepto" }
+      )
+    end
+  end
+
+  describe "failures on a bank details update (PATCH)" do
+    let(:contact_url) { "#{ZeptoHelpers::SANDBOX_URL}contacts/00000000-0000-4000-8000-000000000003" }
+
+    it "reports a failure to connect when the connection can't be opened" do
+      stub_request(:patch, contact_url).to_raise(Net::OpenTimeout)
+
+      response = zepto_api.update_contact("00000000-0000-4000-8000-000000000003", branch_code: "654321")
+
+      expect(response[:errors]).to start_with("Failed to connect to Zepto")
+    end
+  end
 end

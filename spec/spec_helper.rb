@@ -1,4 +1,19 @@
 require "bundler/setup"
+
+# Coverage must start before the gem is loaded, or its files aren't measured.
+# Report: coverage/index.html
+require "simplecov"
+SimpleCov.start do
+  enable_coverage :branch
+  track_files "lib/**/*.rb"
+  add_filter "/spec/"
+  # Loaded by the gemspec when Bundler starts, before coverage can see it. One constant.
+  add_filter "lib/zepto_client/version.rb"
+  # Copied into the host app by the install generator, never run by the gem itself.
+  # spec/generators/install_generator_spec.rb checks the copy.
+  add_filter "lib/generators/templates/"
+end
+
 require "zepto_client"
 # Stubs HTTP for the whole suite. The gem moves real money through Zepto, so no
 # spec may ever make a real request, to the sandbox or to live.

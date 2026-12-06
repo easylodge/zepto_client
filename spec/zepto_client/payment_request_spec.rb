@@ -20,6 +20,13 @@ RSpec.describe ZeptoClient::PaymentRequest do
     expect(described_class.new.to_s).to eq("Zepto payment request")
   end
 
+  # An example of the body Zepto takes on POST payment_requests, kept on the model.
+  it "has an example payment request body with the fields Zepto documents" do
+    expect(described_class.new.schema.keys).to contain_exactly(
+      :description, :matures_at, :amount, :authoriser_contact_id, :your_bank_account_id, :metadata
+    )
+  end
+
   describe "install migration" do
     let(:template) { File.expand_path("../../lib/generators/templates/create_zepto_payment_request.rb", __dir__) }
 
